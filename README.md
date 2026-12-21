@@ -4,127 +4,83 @@
 ![Java](https://img.shields.io/badge/Java-11%2B-ED8B00?logo=openjdk&logoColor=white)
 ![ANTLR4](https://img.shields.io/badge/ANTLR-4.13.2-D32F2F)
 ![Target](https://img.shields.io/badge/Target-JVM%20Bytecode%20(Jasmin)-007396)
-![Tests](https://img.shields.io/badge/Tests-pytest-0A9EDC?logo=pytest&logoColor=white)
+![Tests](https://img.shields.io/badge/Tests-501%20passing-22C55E?logo=pytest&logoColor=white)
+[![Live Playground](https://img.shields.io/badge/Live%20Playground-mirustassistant.onrender.com-22C55E)](https://mirustassistant.onrender.com)
 
 A complete compiler for **MiRust** — a statically-typed procedural programming language combining Rust-inspired syntax with C-style program structure — targeting **JVM Bytecode** (via Jasmin `.j` assembly).
 
-> **AI Programming Assistant & Live Web Playground:**  
-> Try MiRust directly in the browser at **[mirustassistant.onrender.com](https://mirustassistant.onrender.com)** or explore the companion AI assistant repository at **[pnxloi/MiRustAssistant](https://github.com/pnxloi/MiRustAssistant)**.
-
-## Origin & Attribution
-
-The **MiRust** language specification (`specification/language_spec_v1.0.pdf`), compiler scaffolding (`src/utils/`, `src/runtime/`, `src/checker/StaticError.py`, `src/codegen/` base utilities), and test framework originate from the **Principles of Programming Languages (CO3005)** course.
-
-This repository packages the full compiler implementation developed for that course — including the ANTLR4 grammar, AST generator, static semantic checker, JVM bytecode generator, and unit test suites — as a standalone, self-contained compiler project. All credit for the MiRust language design, specification, and course framework belongs to the CO3005 course instructors and authors.
+> **Try MiRust Online:** [mirustassistant.onrender.com](https://mirustassistant.onrender.com)  
+> **Companion AI Assistant Repository:** [pnxloi/MiRustAssistant](https://github.com/pnxloi/MiRustAssistant)
 
 ---
 
-## Compiler Pipeline
+## Overview & Compiler Pipeline
 
-1. **Lexical & Syntax Analysis** (`src/grammar/MiRust.g4`) — ANTLR4 grammar for tokenizing and parsing MiRust source code.
-2. **AST Generation** (`src/astgen/ASTGenerator.py`) — Transforms ANTLR4 parse trees into typed AST nodes (`src/utils/AST.py`).
-3. **Static Semantic Analysis** (`src/checker/StaticChecker.py`) — Performs type checking, scope/mutability resolution, struct/array/`Box<T>` validation, and control-flow checks.
-4. **JVM Code Generation** (`src/codegen/CodeGen.py`, `src/codegen/Emitter.py`) — Compiles validated ASTs into Jasmin assembly (`.j`), assembled into JVM `.class` bytecode via `jasmin.jar` and executed with `src/runtime/io.class`.
+MiRust supports primitive types (`i32`, `f32`, `bool`, `string`, `void`), immutability by default (`let` / `let mut`), fixed-size arrays `[T; N]` with copy semantics, structs, heap allocation via `Box<T>` and `nil` with move semantics, `type` aliases, recursion, and C-style control flow (`if/else`, `while`, `for (i in a .. b)`, `switch/case`).
 
----
-
-## Project Structure
-
-```text
-MiRust/
-├── examples/                    # Verified MiRust (.mr) example programs
-├── specification/
-│   └── language_spec_v1.0.pdf   # Official MiRust language specification
-├── src/
-│   ├── compiler.py              # High-level Compiler API (check_mirust / run_mirust)
-│   ├── grammar/
-│   │   ├── MiRust.g4            # ANTLR4 Lexer & Parser grammar
-│   │   └── gen/                 # ANTLR4 generated Python files
-│   ├── astgen/
-│   │   └── ASTGenerator.py      # Parse tree to AST visitor
-│   ├── checker/
-│   │   ├── StaticChecker.py     # Static semantic & type checker
-│   │   └── StaticError.py       # Semantic error definitions
-│   ├── codegen/
-│   │   ├── CodeGen.py           # JVM Jasmin code generator
-│   │   ├── Emitter.py           # Jasmin assembly emitter
-│   │   ├── Frame.py             # JVM execution frame helper
-│   │   ├── JasminCode.py        # Jasmin instruction builders
-│   │   └── ...                  # Codegen utilities (Error.py, Io.py, Utils.py)
-│   ├── runtime/
-│   │   ├── jasmin.jar           # Jasmin assembler (.j -> .class)
-│   │   ├── io.java              # Built-in I/O runtime library source
-│   │   └── io.class             # Compiled I/O runtime class
-│   ├── utils/
-│   │   ├── AST.py               # AST node definitions
-│   │   ├── Visitor.py           # Base AST Visitor interface
-│   │   └── lexerror.py          # Lexical error classes
-│   └── run.py                   # CLI dispatcher (check, run, gen, tests)
-├── test/
-│   ├── TestUtils.py             # Test harness helpers
-│   ├── test-lexer.py            # Lexer unit tests
-│   ├── test-parser.py           # Parser unit tests
-│   ├── test-ast.py              # AST generator unit tests
-│   ├── test-checker.py          # Static checker unit tests
-│   └── test-codegen.py          # JVM codegen unit tests
-├── requirements.txt             # Python dependencies
-└── README.md
-```
+The compiler executes 4 deterministic stages:
+1. **Lexical & Syntax Analysis** (`src/grammar/MiRust.g4`) — ANTLR4 Lexer & Parser.
+2. **AST Generation** (`src/astgen/ASTGenerator.py`) — Parse tree to typed AST (`src/utils/AST.py`).
+3. **Static Semantic Analysis** (`src/checker/StaticChecker.py`) — Type checking, mutability, ownership/move checks, struct/array validation, and control-flow checks.
+4. **JVM Code Generation** (`src/codegen/CodeGen.py`, `src/codegen/Emitter.py`) — Emits Jasmin `.j` assembly, assembled into `.class` via `jasmin.jar` and executed on the JVM with `src/runtime/io.class`.
 
 ---
 
-## Prerequisites & Setup
+## Dependencies
 
-- **Java (JRE/JDK 11+)** — required for ANTLR4 grammar generation, Jasmin assembly, and JVM execution.
-- **Python 3.8+**
+| Dependency | Version | Purpose |
+| :--- | :--- | :--- |
+| **Java (JRE/JDK)** | 11+ | Running ANTLR4, Jasmin assembler, and executing compiled JVM bytecode |
+| **Python** | 3.8+ | Running compiler stages, CLI, and Python API |
+| `antlr4-python3-runtime` | `4.13.2` | ANTLR4 Python runtime |
+| `antlr4-tools` | `>=0.2.1` | Generating Lexer/Parser from `MiRust.g4` |
+| `pytest` | `8.2.2` | Running the 501-test compiler verification suite |
 
-### 1. Create and Activate a Virtual Environment
+---
 
-**Windows (PowerShell):**
-```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install --upgrade pip
-pip install -r requirements.txt
-```
+## Installation & Setup
 
-**macOS / Linux:**
+### 1. Clone and Create Virtual Environment
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install --upgrade pip
-pip install -r requirements.txt
+git clone https://github.com/pnxloi/MiRust.git
+cd MiRust
+python -m venv venv
 ```
+
+Activate `venv` and install dependencies:
+- **Windows (PowerShell):**
+  ```powershell
+  .\venv\Scripts\Activate.ps1
+  pip install -r requirements.txt
+  ```
+- **macOS / Linux:**
+  ```bash
+  source venv/bin/activate
+  pip install -r requirements.txt
+  ```
 
 ### 2. Generate Lexer & Parser
-
-Generate the Python Lexer/Parser from `src/grammar/MiRust.g4`:
-
 ```bash
 python src/run.py gen
 ```
 
 ---
 
-## Usage
+## Usage & Examples
 
-### Run & Check MiRust Files (CLI)
-
+### CLI (Check & Run `.mr` Files)
 ```bash
-# Check syntax and static semantics of a .mr file
+# Check syntax and static semantics
 python src/run.py check examples/01_hello_io.mr
 
-# Compile to JVM bytecode and execute a .mr file
-python src/run.py run examples/01_hello_io.mr
+# Compile to JVM bytecode and execute
+python src/run.py run examples/09_recursive_struct_linked_list.mr
 
-# Optional execution timeout (in seconds, default: 5)
+# Custom JVM execution timeout (default: 5s)
 python src/run.py run examples/05_arrays_algorithms.mr --timeout 10
 ```
 
 ### Python Compiler API
-
-Use `src/compiler.py` (also re-exported at the package root) to programmatically check or execute MiRust source code from external tools (such as an AI coding assistant or playground):
-
 ```python
 import sys
 sys.path.insert(0, "src")
@@ -137,17 +93,12 @@ fn main() {
 }
 """
 
-check_res = check_mirust(code)
-print(check_res.ok, check_res.stage, check_res.error)
-
-run_res = run_mirust(code)
-print(run_res.ok, run_res.stdout)
+print(check_mirust(code))  # CheckResult(ok=True, stage='ok', ...)
+print(run_mirust(code))    # RunResult(ok=True, stdout='Hello from MiRust!\n', ...)
 ```
 
-### Example Programs
-
-The `examples/` directory contains 10 verified `.mr` programs covering core MiRust features:
-- `01_hello_io.mr` — Primitive types, string escapes, built-in `io` functions
+### Verified Example Programs (`examples/`)
+- `01_hello_io.mr` — Primitives, string escapes, built-in `io` functions
 - `02_variables_types_coercion.mr` — Globals, `let`/`let mut`, chained assignment, `i32 -> f32` coercion, short-circuiting
 - `03_control_flow.mr` — `if`/`else`, `while`, `for (i in a .. b)`, `switch`/`case`/`default`, `break`/`continue`
 - `04_functions_recursion.mr` — Functions, forward calls, recursion (`fib`, `gcd`)
@@ -158,22 +109,69 @@ The `examples/` directory contains 10 verified `.mr` programs covering core MiRu
 - `09_recursive_struct_linked_list.mr` — Recursive `Node` struct with `Box<Node>` and `nil`
 - `10_type_alias_scope_toolkit.mr` — `type` aliases, block scoping/shadowing, integrated mini program
 
----
-
-## Running Tests
-
-With your virtual environment activated, run each compiler stage's test suite via `src/run.py`:
-
+### Running Tests (501 Unit Tests)
 ```bash
-python src/run.py test-lexer     # Lexical analysis tests
-python src/run.py test-parser    # Syntax analysis tests
-python src/run.py test-ast       # AST generation tests
-python src/run.py test-checker   # Static semantic checker tests
-python src/run.py test-codegen   # JVM code generation & execution tests
+python src/run.py test-lexer     # 100 tests
+python src/run.py test-parser    # 100 tests
+python src/run.py test-ast       # 101 tests
+python src/run.py test-checker   # 100 tests
+python src/run.py test-codegen   # 100 tests
 ```
 
 ---
 
-## Language Specification
+## Troubleshooting & FAQ
 
-See [specification/language_spec_v1.0.pdf](specification/language_spec_v1.0.pdf) for the complete formal specification of MiRust, including lexical rules, grammar, type system (`i32`, `f32`, `bool`, `string`, `void`, arrays `[T; N]`, structs, heap-allocated `Box<T>` and `nil`), static semantics, and built-in `io` functions.
+- **`ModuleNotFoundError: No module named 'grammar.gen.MiRustLexer'`**: Run `python src/run.py gen` first (generated parser files are excluded from Git).
+- **`'java' executable not found`**: Install JDK/JRE 11+ and ensure `java` is on your `PATH`.
+- **`antlr4` fails with Maven Central HTTP 400**: `src/run.py` automatically pins `ANTLR4_TOOLS_ANTLR_VERSION=4.13.2`. Always run generation via `python src/run.py gen`.
+
+---
+
+## Known Limitations
+
+- MiRust is an academic/educational language (v1.0) with no standard library beyond built-in I/O (`src/runtime/io.java`) and heap boxing (`Box_new`).
+- No interactive stdin input functions are defined in `io.java` v1.0.
+
+---
+
+## Project Structure
+
+```text
+MiRust/
+├── examples/                    # 10 verified MiRust (.mr) programs
+├── specification/
+│   └── language_spec_v1.0.pdf   # Formal MiRust v1.0 language specification
+├── src/
+│   ├── compiler.py              # High-level Compiler API (check_mirust / run_mirust)
+│   ├── grammar/MiRust.g4        # ANTLR4 Lexer & Parser grammar
+│   ├── astgen/ASTGenerator.py   # Parse tree -> AST visitor
+│   ├── checker/                 # StaticChecker.py & StaticError.py
+│   ├── codegen/                 # JVM Jasmin code generator & Emitter
+│   ├── runtime/                 # jasmin.jar, io.java, io.class
+│   ├── utils/                   # AST.py, Visitor.py, lexerror.py
+│   └── run.py                   # CLI dispatcher (check, run, gen, test-*)
+├── test/                        # 501 unit tests across all compiler stages
+└── requirements.txt
+```
+
+---
+
+## Contributing & Support
+
+- **Issues / Questions:** Open an issue at [github.com/pnxloi/MiRust/issues](https://github.com/pnxloi/MiRust/issues).
+- **Pull Requests:** Fork the repo, create a feature branch, ensure all 5 test suites pass (`python src/run.py test-*`), and open a PR with a clear description.
+
+---
+
+## Origin, Attribution & License
+
+The **MiRust** language design, formal specification ([specification/language_spec_v1.0.pdf](specification/language_spec_v1.0.pdf)), compiler scaffolding (`src/utils/`, `src/runtime/`, `src/checker/StaticError.py`, `src/codegen/` base helpers), and test harness originate from the **Principles of Programming Languages (CO3005)** course. All credit for the language specification and course framework belongs to the CO3005 course authors and instructors.
+
+The compiler implementation (`MiRust.g4`, `ASTGenerator.py`, `StaticChecker.py`, `CodeGen.py`, `Emitter.py`), standalone Compiler API (`src/compiler.py`), CLI runner, and `examples/*.mr` are published for educational and non-commercial academic reference.
+
+---
+
+## Changelog
+
+- **v1.0.0** — Complete MiRust v1.0 JVM compiler (501/501 tests), standalone `check_mirust` / `run_mirust` API with process-tree JVM timeout handling, CLI `check`/`run` commands, and 10 verified `.mr` examples.
