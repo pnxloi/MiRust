@@ -88,10 +88,12 @@ def main():
         # Build command: try antlr4 first, then antlr if not found
         success = False
         errors = []
+        gen_env = os.environ.copy()
+        gen_env.setdefault("ANTLR4_TOOLS_ANTLR_VERSION", "4.13.2")
         for cmd_name in ["antlr4", "antlr"]:
             cmd = [cmd_name, "-Dlanguage=Python3", "-visitor", "-o", gen_dir, g4_path]
             try:
-                result = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True)
+                result = subprocess.run(cmd, env=gen_env, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True)
                 print(f"Successfully generated Lexer and Parser using {cmd_name}.")
                 if result.stdout:
                     print(result.stdout)

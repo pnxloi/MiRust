@@ -306,7 +306,10 @@ def run_mirust(code: str, timeout: float = 5.0) -> RunResult:
         if os.name != "nt":
             popen_kwargs["start_new_session"] = True
 
-        proc = subprocess.Popen(["java", "-cp", classpath, "MiRustProgram"], **popen_kwargs)
+        proc = subprocess.Popen(
+            ["java", "-Xlog:disable", "-cp", classpath, "MiRustProgram"],
+            **popen_kwargs,
+        )
         try:
             stdout, stderr = proc.communicate(timeout=timeout)
         except subprocess.TimeoutExpired:
