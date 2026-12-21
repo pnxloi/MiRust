@@ -1,0 +1,49 @@
+// Title: Variables, Mutability, Global State, Coercion, and Operators
+// Description: Demonstrates global and local variable declarations, type inference,
+//              mutability (let vs let mut), chained assignments, implicit i32-to-f32
+//              coercion, and short-circuit boolean operators.
+// Features: globalVarDecl, let, let mut, type inference, chained assignment,
+//           i32 to f32 coercion, arithmetic, modulo, logical && and ||
+
+// Global variables require an explicit type annotation
+let GLOBAL_LIMIT: i32 = 100;
+let mut global_counter: i32 = 0;
+
+fn side_effect() -> bool {
+    global_counter = global_counter + 1;
+    return true;
+}
+
+fn main() {
+    // Explicit type vs inferred type
+    let immutable_val: i32 = 10;
+    let inferred_val = 25;
+
+    // Mutable local variables and right-associative chained assignment
+    let mut a: i32 = 0;
+    let mut b: i32 = 0;
+    a = b = immutable_val + inferred_val;
+    println_i32(a);
+    println_i32(b);
+
+    // Arithmetic and modulo
+    let rem: i32 = 17 % 5;
+    let neg: i32 = -rem;
+    println_i32(neg);
+
+    // Implicit coercion from i32 to f32
+    let mut ratio: f32 = a;
+    ratio = ratio + 0.5;
+    println_f32(ratio);
+
+    // Short-circuit evaluation: side_effect() is NOT called in either expression
+    let sc1: bool = false && side_effect();
+    let sc2: bool = true || side_effect();
+    println_bool(sc1);
+    println_bool(sc2);
+    println_i32(global_counter);
+
+    // Global variable read & update
+    global_counter = GLOBAL_LIMIT - 1;
+    println_i32(global_counter);
+}

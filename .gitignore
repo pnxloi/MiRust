@@ -1,0 +1,56 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Virtual Environments
+venv/
+.venv/
+env/
+ENV/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Testing, Linting & Cache
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ANTLR generated files (keep __init__.py)
+src/grammar/gen/*.py
+!src/grammar/gen/__init__.py
+src/grammar/gen/*.interp
+src/grammar/gen/*.tokens
+src/grammar/*.interp
+src/grammar/*.tokens
+
+# JVM / Jasmin temporary output files (keep runtime assets)
+*.j
+*.class
+!src/runtime/io.class
+!src/runtime/jasmin.jar
+*_backup
+
+# Logs, temporary & local env files
+*.log
+*.tmp
+*.bak
+.env
+.env.*
+
+# IDE and OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo

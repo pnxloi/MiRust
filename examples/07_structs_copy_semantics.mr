@@ -1,0 +1,50 @@
+// Title: Structs, Nested Structs, and Copy Semantics
+// Description: Demonstrates struct declarations, struct literals, nested structs,
+//              field mutation on mutable structs, passing/returning structs from
+//              functions, and value-copy semantics on assignment.
+// Features: struct, struct literal, nested struct, field access, field mutation, copy semantics
+
+struct Point {
+    x: f32,
+    y: f32
+}
+
+struct Rect {
+    origin: Point,
+    width: f32,
+    height: f32
+}
+
+fn translate(p: Point, dx: f32, dy: f32) -> Point {
+    return Point { x: p.x + dx, y: p.y + dy };
+}
+
+fn rect_area(r: Rect) -> f32 {
+    return r.width * r.height;
+}
+
+fn main() {
+    let p1: Point = Point { x: 1.0, y: 2.0 };
+
+    // Copy semantics: mutating p2 does NOT modify p1
+    let mut p2: Point = p1;
+    p2.x = 10.0;
+    println_f32(p1.x);
+    println_f32(p2.x);
+
+    // Passing and returning structs
+    let p3: Point = translate(p1, 3.5, 4.5);
+    print_f32(p3.x);
+    print_string(", ");
+    println_f32(p3.y);
+
+    // Nested struct declaration and field mutation
+    let mut box_rect: Rect = Rect {
+        origin: p1,
+        width: 5.0,
+        height: 4.0
+    };
+    box_rect.origin.y = 9.0;
+    println_f32(box_rect.origin.y);
+    println_f32(rect_area(box_rect));
+}

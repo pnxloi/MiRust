@@ -1,0 +1,39 @@
+// Title: Recursive Structs and Singly Linked List with Box<Node> and nil
+// Description: Demonstrates defining a recursive struct using Box<Node>, terminating
+//              links with nil, and recursively traversing a singly linked list.
+// Features: recursive struct, Box<Node>, Box_new, nil, (*node).field, recursion
+
+struct Node {
+    data: i32,
+    next: Box<Node>
+}
+
+fn sum_list(head: Box<Node>) -> i32 {
+    if (head == nil) {
+        return 0;
+    }
+    return (*head).data + sum_list((*head).next);
+}
+
+fn count_list(head: Box<Node>) -> i32 {
+    if (head == nil) {
+        return 0;
+    }
+    return 1 + count_list((*head).next);
+}
+
+fn main() {
+    // Build linked list: 10 -> 20 -> 30 -> nil
+    let n3: Box<Node> = Box_new(Node { data: 30, next: nil });
+    let n2: Box<Node> = Box_new(Node { data: 20, next: n3 });
+    let n1: Box<Node> = Box_new(Node { data: 10, next: n2 });
+
+    // Note: Passing a Box moves ownership, so we build a second list for count_list
+    print_string("Sum = ");
+    println_i32(sum_list(n1));
+
+    let m2: Box<Node> = Box_new(Node { data: 200, next: nil });
+    let m1: Box<Node> = Box_new(Node { data: 100, next: m2 });
+    print_string("Count = ");
+    println_i32(count_list(m1));
+}

@@ -1,0 +1,45 @@
+// Title: Functions, Recursion, Forward Calls, and Coercion
+// Description: Demonstrates function declarations (void and value-returning),
+//              recursion (Fibonacci, GCD), forward function calls, and implicit
+//              i32-to-f32 parameter/return coercion.
+// Features: fn, -> void, implicit void, recursion, forward call, i32 to f32 coercion
+
+fn main() {
+    // Calling functions declared below main()
+    print_banner("Recursion Demo");
+
+    print_string("fib(8) = ");
+    println_i32(fib(8));
+
+    print_string("gcd(48, 18) = ");
+    println_i32(gcd(48, 18));
+
+    // Implicit i32 -> f32 coercion on function arguments
+    let avg: f32 = average(7, 8);
+    print_string("average(7, 8) = ");
+    println_f32(avg);
+}
+
+fn print_banner(title: string) {
+    print_string("=== ");
+    print_string(title);
+    println_string(" ===");
+}
+
+fn fib(n: i32) -> i32 {
+    if (n <= 1) {
+        return n;
+    }
+    return fib(n - 1) + fib(n - 2);
+}
+
+fn gcd(a: i32, b: i32) -> i32 {
+    if (b == 0) {
+        return a;
+    }
+    return gcd(b, a % b);
+}
+
+fn average(x: f32, y: f32) -> f32 {
+    return (x + y) / 2.0;
+}

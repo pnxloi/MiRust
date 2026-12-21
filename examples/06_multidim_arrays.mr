@@ -1,0 +1,45 @@
+// Title: Multidimensional Arrays (2D Matrix Operations)
+// Description: Demonstrates 2D static arrays [[T; Cols]; Rows], nested indexing,
+//              in-place element mutation, row sums, and matrix transposition.
+// Features: [[i32; 3]; 2], nested array literals, mat[r][c] read/write, nested for loops
+
+fn main() {
+    let mut mat: [[i32; 3]; 2] = [
+        [1, 2, 3],
+        [4, 5, 6]
+    ];
+
+    // Mutate a specific 2D cell
+    mat[1][2] = 60;
+
+    // Compute sum of each row
+    for (r in 0 .. 2) {
+        let mut row_sum: i32 = 0;
+        for (c in 0 .. 3) {
+            row_sum = row_sum + mat[r][c];
+        }
+        print_string("Row ");
+        print_i32(r);
+        print_string(" sum = ");
+        println_i32(row_sum);
+    }
+
+    // Build transposed 3x2 matrix
+    let mut trans: [[i32; 2]; 3] = [
+        [0, 0],
+        [0, 0],
+        [0, 0]
+    ];
+    for (r in 0 .. 2) {
+        for (c in 0 .. 3) {
+            trans[c][r] = mat[r][c];
+        }
+    }
+
+    println_string("Transposed (3x2):");
+    for (r in 0 .. 3) {
+        print_i32(trans[r][0]);
+        print_string(" ");
+        println_i32(trans[r][1]);
+    }
+}

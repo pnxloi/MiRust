@@ -1,0 +1,58 @@
+// Title: Static 1D Arrays, Copy Semantics, Sorting, and Binary Search
+// Description: Demonstrates fixed-size arrays [T; N], array mutation, copy semantics
+//              on assignment, passing and returning arrays, Bubble Sort, and Binary Search.
+// Features: [T; N], array literal, array indexing, copy semantics, Bubble Sort, Binary Search
+
+fn bubble_sort(arr: [i32; 6]) -> [i32; 6] {
+    let mut a: [i32; 6] = arr;
+    for (i in 0 .. 5) {
+        for (j in 0 .. 5 - i) {
+            if (a[j] > a[j + 1]) {
+                let tmp: i32 = a[j];
+                a[j] = a[j + 1];
+                a[j + 1] = tmp;
+            }
+        }
+    }
+    return a;
+}
+
+fn binary_search(arr: [i32; 6], target: i32) -> i32 {
+    let mut low: i32 = 0;
+    let mut high: i32 = 5;
+    while (low <= high) {
+        let mid: i32 = (low + high) / 2;
+        if (arr[mid] == target) {
+            return mid;
+        } else if (arr[mid] < target) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
+    return -1;
+}
+
+fn main() {
+    let original: [i32; 6] = [42, 7, 19, 3, 25, 11];
+    let sorted: [i32; 6] = bubble_sort(original);
+
+    // Copy semantics: original remains unchanged
+    print_string("original[0] = ");
+    println_i32(original[0]);
+
+    print_string("sorted: ");
+    for (i in 0 .. 6) {
+        print_i32(sorted[i]);
+        if (i < 5) {
+            print_string(" ");
+        }
+    }
+    println();
+
+    print_string("index of 19: ");
+    println_i32(binary_search(sorted, 19));
+
+    print_string("index of 99: ");
+    println_i32(binary_search(sorted, 99));
+}

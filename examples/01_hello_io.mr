@@ -1,0 +1,38 @@
+// Title: Hello World, Primitive Types, and Built-in I/O
+// Description: Demonstrates MiRust primitive types (i32, f32, bool, string),
+//              string escape sequences, comments, and all built-in print functions.
+// Features: i32, f32, bool, string, print_i32, println_i32, print_f32, println_f32,
+//           print_bool, println_bool, print_string, println_string, println
+
+/*
+ * Multi-line block comment example.
+ * Note: MiRust uses print_string / println_string (not Rust's println!).
+ */
+fn main() -> void {
+    println_string("Hello, MiRust!");
+
+    let age: i32 = 21;
+    let pi: f32 = 3.14;
+    let is_ready: bool = true;
+    let greeting: string = "Tab:\tQuote:\"MiRust\"\\Done";
+
+    print_string("i32: ");
+    println_i32(age);
+
+    print_string("f32: ");
+    println_f32(pi);
+
+    print_string("bool: ");
+    println_bool(is_ready);
+
+    print_string("escaped: ");
+    println_string(greeting);
+
+    // Inline print without newline, followed by empty println()
+    print_i32(1);
+    print_string(", ");
+    print_f32(2.5);
+    print_string(", ");
+    print_bool(false);
+    println();
+}

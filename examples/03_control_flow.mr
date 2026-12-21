@@ -1,0 +1,66 @@
+// Title: Control Flow Statements (if/else, while, for-range, switch/case)
+// Description: Demonstrates all MiRust control flow constructs, including mandatory
+//              parentheses for conditions/for-loops, break/continue, and switch/case.
+// Features: if, else if, else, while, for (i in a .. b), break, continue, switch, case, default
+
+fn classify_score(score: i32) -> string {
+    if (score >= 90) {
+        return "A";
+    } else if (score >= 75) {
+        return "B";
+    } else if (score >= 50) {
+        return "C";
+    } else {
+        return "F";
+    }
+}
+
+fn day_type(day: i32) -> string {
+    let mut result: string = "Unknown";
+    switch (day) {
+        case 1:
+        case 7:
+            result = "Weekend";
+            break;
+        case 2:
+        case 3:
+        case 4:
+        case 5:
+        case 6:
+            result = "Weekday";
+            break;
+        default:
+            result = "Invalid";
+    }
+    return result;
+}
+
+fn main() {
+    println_string(classify_score(92));
+    println_string(classify_score(68));
+    println_string(day_type(1));
+    println_string(day_type(4));
+    println_string(day_type(9));
+
+    // for loop with range operator (..) and continue
+    let mut odd_sum: i32 = 0;
+    for (i in 1 .. 10) {
+        if (i % 2 == 0) {
+            continue;
+        }
+        odd_sum = odd_sum + i;
+    }
+    println_i32(odd_sum);
+
+    // while loop with break
+    let mut n: i32 = 1;
+    let mut prod: i32 = 1;
+    while (n <= 10) {
+        prod = prod * n;
+        if (prod > 50) {
+            break;
+        }
+        n = n + 1;
+    }
+    println_i32(prod);
+}

@@ -1,0 +1,44 @@
+// Title: Heap Allocation with Box<T>, Dereference, nil, and Move Semantics
+// Description: Demonstrates heap allocation using Box_new(), dereferencing (*b and **pp),
+//              Box<Struct> field access (*bp).field, nil pointer checks, and Box move
+//              ownership with reinitialization.
+// Features: Box<T>, Box_new, *b, **pp, (*bp).field, nil, move semantics, reinitialization
+
+struct Counter {
+    value: i32
+}
+
+fn main() {
+    // 1. Basic Box allocation and dereference mutation
+    let mut b: Box<i32> = Box_new(10);
+    *b = *b + 32;
+    println_i32(*b);
+
+    // 2. Move ownership: moving b into c invalidates b until b is reinitialized
+    let c: Box<i32> = b;
+    b = Box_new(99);
+    println_i32(*c);
+    println_i32(*b);
+
+    // 3. Nullable Box<T> and nil comparison
+    let mut maybe_val: Box<i32> = nil;
+    if (maybe_val == nil) {
+        println_string("maybe_val is nil");
+    }
+    maybe_val = Box_new(7);
+    if (maybe_val != nil) {
+        println_i32(*maybe_val);
+    }
+
+    // 4. Nested Box<Box<i32>> double dereference
+    let mut pp: Box<Box<i32>> = Box_new(Box_new(5));
+    **pp = **pp * 10;
+    println_i32(**pp);
+
+    // 5. Box containing a struct: use explicit dereference (*bp).field
+    let orig: Counter = Counter { value: 1 };
+    let mut bp: Box<Counter> = Box_new(orig);
+    (*bp).value = 50;
+    println_i32(orig.value);
+    println_i32((*bp).value);
+}
