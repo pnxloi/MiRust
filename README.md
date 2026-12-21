@@ -8,6 +8,9 @@
 
 A complete compiler for **MiRust** — a statically-typed procedural programming language combining Rust-inspired syntax with C-style program structure — targeting **JVM Bytecode** (via Jasmin `.j` assembly).
 
+> **AI Programming Assistant & Live Web Playground:**  
+> Try MiRust directly in the browser at **[mirustassistant.onrender.com](https://mirustassistant.onrender.com)** or explore the companion AI assistant repository at **[pnxloi/MiRustAssistant](https://github.com/pnxloi/MiRustAssistant)**.
+
 ## Origin & Attribution
 
 The **MiRust** language specification (`specification/language_spec_v1.0.pdf`), compiler scaffolding (`src/utils/`, `src/runtime/`, `src/checker/StaticError.py`, `src/codegen/` base utilities), and test framework originate from the **Principles of Programming Languages (CO3005)** course.
